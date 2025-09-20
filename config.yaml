@@ -1,0 +1,288 @@
+# Comprehensive Configuration for Video Action Recognition with Few-Shot Learning
+# This configuration supports multiple datasets, models, and experimental settings
+
+# Experiment Information
+experiment_name: "video_fsl_prototypical_baseline"
+description: "Baseline experiment using Prototypical Networks with 3D ResNet backbone"
+author: "Research Team"
+version: "1.0"
+
+# Random Seed for Reproducibility
+seed: 42
+
+# Model Configuration
+model:
+  # Backbone Model Configuration
+  backbone:
+    type: "enhanced_3d_resnet"  # Options: enhanced_3d_resnet, advanced_backbone
+    cnn_model: "r3d_18"         # Options: r3d_18, r3d_50, mc3_18, s3d
+    feature_dim: 512
+    use_temporal_attention: true
+    dropout_rate: 0.5
+    pretrained: true
+    
+    # Advanced backbone specific settings (only used if type is advanced_backbone)
+    use_transformer: true
+    num_transformer_layers: 4
+    temporal_segments: 8
+
+  # Few-Shot Learning Model Configuration
+  few_shot:
+    type: "prototypical"        # Options: prototypical, relation, matching, maml, ensemble
+    feature_dim: 512
+    distance_metric: "euclidean" # Options: euclidean, cosine
+    temperature: 1.0
+    
+    # Relation Networks specific settings
+    relation_dim: 8
+    
+    # Matching Networks specific settings
+    use_fce: true  # Full Context Embeddings
+    
+    # MAML specific settings
+    inner_lr: 0.01
+    num_inner_updates: 5
+    
+    # Ensemble specific settings (if type is ensemble)
+    models:
+      - type: "prototypical"
+        distance_metric: "euclidean"
+      - type: "relation"
+        relation_dim: 8
+    ensemble_strategy: "average"  # Options: average, max
+    learned_weights: false
+
+# Dataset Configuration
+data:
+  # Dataset paths
+  data_root: "/path/to/your/video/dataset"
+  train_split: "/path/to/splits/train_split.json"
+  val_split: "/path/to/splits/val_split.json"
+  test_split: "/path/to/splits/test_split.json"
+  
+  # Few-shot episode configuration
+  n_way: 5           # Number of classes per episode
+  k_shot: 1          # Number of support examples per class
+  n_query: 5         # Number of query examples per class
+  
+  # Episode counts
+  train_episodes: 10000   # Episodes per training epoch
+  val_episodes: 1000      # Episodes per validation epoch
+  test_episodes: 2000     # Episodes for final testing
+  
+  # Video preprocessing
+  num_frames: 16          # Number of frames to sample per video
+  input_size: 224         # Input image resolution
+  frame_rate: 25          # Target frame rate for sampling
+  
+  # Data loading
+  num_workers: 8          # Number of data loading workers
+  pin_memory: true
+  
+  # Class subsets (optional - for domain-specific experiments)
+  train_classes: null     # List of class names for training (null = all classes)
+  val_classes: null       # List of class names for validation
+  test_classes: null      # List of class names for testing
+
+# Optimizer Configuration
+optimizer:
+  type: "adam"            # Options: adam, sgd, adamw
+  lr: 0.0001              # Learning rate
+  weight_decay: 0.0001    # L2 regularization
+  
+  # SGD specific parameters
+  momentum: 0.9
+  nesterov: true
+  
+  # AdamW specific parameters
+  betas: [0.9, 0.999]
+  eps: 1e-8
+  
+  # Learning rate scheduler
+  scheduler:
+    type: "cosine"        # Options: step, cosine, plateau, exponential
+    
+    # Step scheduler parameters
+    step_size: 30
+    gamma: 0.1
+    
+    # Cosine scheduler parameters
+    T_max: 100
+    eta_min: 1e-6
+    
+    # Plateau scheduler parameters
+    mode: "max"           # max for accuracy, min for loss
+    factor: 0.5
+    patience: 10
+    threshold: 0.001
+    
+    # Exponential scheduler parameters
+    gamma_exp: 0.95
+
+# Training Configuration
+training:
+  epochs: 100
+  gradient_clip: 1.0      # Gradient clipping threshold
+  save_freq: 10           # Save checkpoint every N epochs
+  eval_freq: 1            # Evaluate every N epochs
+  
+  # Early stopping
+  early_stopping:
+    enabled: true
+    patience: 20          # Stop if no improvement for N epochs
+    min_delta: 0.001      # Minimum improvement threshold
+    monitor: "val_accuracy" # Metric to monitor
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "accuracy"
+    - "confidence_interval"
+    - "per_class_accuracy"
+    - "confusion_matrix"
+  
+  # Confidence interval settings
+  confidence_level: 0.95
+  
+  # Additional analysis
+  save_predictions: true
+  analyze_failures: true
+  plot_results: true
+
+# Cross-Domain Evaluation (Optional)
+cross_domain:
+  enabled: false
+  domains:
+    - domain: "surveillance"
+      data_root: "/path/to/surveillance/data"
+      split_file: "/path/to/surveillance/split.json"
+    - domain: "sports"
+      data_root: "/path/to/sports/data"
+      split_file: "/path/to/sports/split.json"
+
+# Data Augmentation Configuration
+augmentation:
+  # Spatial augmentations
+  spatial:
+    random_crop: true
+    random_horizontal_flip: 0.5
+    color_jitter:
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.2
+      hue: 0.1
+    rotation: 0           # Degrees
+    
+  # Temporal augmentations
+  temporal:
+    random_temporal_crop: true
+    temporal_scaling: false
+    frame_dropout: 0.0    # Probability of dropping frames
+
+# Hardware Configuration
+hardware:
+  device: "auto"          # auto, cuda, cpu, or cuda:0
+  mixed_precision: true   # Enable automatic mixed precision
+  compile_model: false    # PyTorch 2.0 model compilation
+  
+  # Multi-GPU settings
+  data_parallel: false
+  distributed: false
+  
+  # Memory optimization
+  gradient_checkpointing: false
+  pin_memory: true
+
+# Logging and Monitoring
+logging:
+  # Weights & Biases
+  wandb:
+    enabled: false        # Enable Weights & Biases logging
+    project: "video-fsl-research"
+    entity: null          # Your W&B username/team
+    tags: ["few-shot", "video", "action-recognition"]
+    notes: "Baseline experiment with Prototypical Networks"
+  
+  # TensorBoard
+  tensorboard:
+    enabled: true
+    log_dir: "logs/tensorboard"
+  
+  # File logging
+  log_level: "INFO"       # DEBUG, INFO, WARNING, ERROR
+  save_config: true
+  save_model_summary: true
+
+# Directory Configuration
+directories:
+  log_dir: "experiments/logs"
+  checkpoint_dir: "experiments/checkpoints"
+  results_dir: "experiments/results"
+  plots_dir: "experiments/plots"
+
+# Hyperparameter Search Configuration (Optional)
+hyperparameter_search:
+  enabled: false
+  method: "random"        # Options: random, grid, bayesian
+  trials: 50
+  
+  # Parameters to search
+  search_space:
+    optimizer.lr: [0.0001, 0.001, 0.01]
+    model.backbone.feature_dim: [256, 512, 1024]
+    model.few_shot.temperature: [0.1, 1.0, 10.0]
+    data.n_way: [3, 5, 10]
+    data.k_shot: [1, 2, 5]
+
+# Reproducibility Configuration
+reproducibility:
+  deterministic: true
+  benchmark: false        # Set to true for performance, false for determinism
+  seed_workers: true
+
+# Advanced Features
+advanced:
+  # Gradient accumulation
+  gradient_accumulation_steps: 1
+  
+  # Model checkpointing
+  save_top_k: 3          # Keep top K best models
+  save_last: true        # Always save the last checkpoint
+  
+  # Profiling
+  profile_training: false # Enable PyTorch profiler
+  profile_steps: 100     # Number of steps to profile
+  
+  # Testing
+  fast_dev_run: false    # Quick test run with minimal data
+
+# Environment Configuration
+environment:
+  # Python environment checks
+  required_python_version: ">=3.8"
+  required_torch_version: ">=2.0.0"
+  
+  # CUDA settings
+  cuda_visible_devices: null  # Comma-separated GPU IDs, null for all
+  
+  # Debugging
+  debug_mode: false
+  verbose: false
+
+# Research-Specific Settings
+research:
+  # Publication settings
+  paper_title: "Video Action Recognition with Few-Shot Learning for Rare Event Detection"
+  conference: "CVPR 2025"
+  
+  # Experiment tracking
+  experiment_group: "baseline_experiments"
+  experiment_tags: ["prototypical", "3d_resnet", "surveillance"]
+  
+  # Reproducibility
+  code_version: "v1.0.0"
+  dataset_version: "v2.1"
+  
+  # Results analysis
+  statistical_tests: true
+  significance_level: 0.05

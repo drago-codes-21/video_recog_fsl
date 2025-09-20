@@ -1,0 +1,11 @@
+# UCF101 Dataset Configuration
+data:
+  data_root: "data/raw/ucf101"
+  train_split: "data/splits/ucf101_train.json"
+  val_split: "data/splits/ucf101_val.json"
+  test_split: "data/splits/ucf101_test.json"
+  num_frames: 16
+  input_size: 224
+  n_way: 5
+  k_shot: 1
+  n_query: 5

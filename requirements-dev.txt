@@ -1,0 +1,129 @@
+# Development dependencies for Video Action Recognition with Few-Shot Learning
+# These are additional packages needed for development, testing, and research
+
+# Code Quality and Formatting
+black>=23.0.0                     # Code formatter
+isort>=5.12.0                     # Import sorter
+flake8>=6.0.0                     # Linting
+mypy>=1.4.0                       # Type checking
+pre-commit>=3.3.0                 # Git hooks for code quality
+
+# Testing Framework
+pytest>=7.4.0                     # Testing framework
+pytest-cov>=4.1.0                 # Coverage reporting
+pytest-xdist>=3.3.0              # Parallel test execution
+pytest-mock>=3.11.0              # Mocking utilities
+hypothesis>=6.82.0                # Property-based testing
+
+# Documentation
+sphinx>=7.1.0                     # Documentation generator
+sphinx-rtd-theme>=1.3.0          # Read the Docs theme
+myst-parser>=2.0.0               # Markdown parser for Sphinx
+nbsphinx>=0.9.0                  # Jupyter notebook integration
+
+# Jupyter and Analysis
+jupyter>=1.0.0                    # Jupyter notebook
+jupyterlab>=4.0.0                # JupyterLab interface
+ipywidgets>=8.0.0                # Interactive widgets
+jupyter-contrib-nbextensions>=0.7.0  # Notebook extensions
+
+# Advanced Visualization
+plotly>=5.15.0                    # Interactive plotting
+bokeh>=3.2.0                     # Web-based visualization
+altair>=5.0.0                    # Statistical visualization
+holoviews>=1.17.0                # High-level data visualization
+
+# Development Utilities
+ipdb>=0.13.0                     # Enhanced debugger
+memory-profiler>=0.61.0          # Memory usage profiling
+line-profiler>=4.1.0             # Line-by-line profiling
+py-spy>=0.3.0                    # Sampling profiler
+
+# Model Analysis and Interpretation
+torchinfo>=1.8.0                 # Model summary and analysis
+captum>=0.6.0                    # Model interpretability
+grad-cam>=1.4.0                  # Gradient-based attention
+shap>=0.42.0                     # Explainable AI
+
+# Advanced ML Libraries
+optuna>=3.2.0                    # Hyperparameter optimization
+ray[tune]>=2.5.0                 # Distributed hyperparameter tuning
+pytorch-lightning>=2.0.0         # High-level PyTorch wrapper
+transformers>=4.30.0             # Pre-trained transformers
+
+# Data Versioning and Experiment Tracking
+dvc>=3.0.0                       # Data version control
+mlflow>=2.5.0                    # Experiment tracking
+wandb>=0.15.0                    # Weights & Biases
+neptune-client>=1.3.0            # Neptune ML tracking
+
+# Video Processing and Computer Vision
+opencv-contrib-python>=4.8.0     # Extended OpenCV
+ffmpeg-python>=0.2.0             # FFmpeg wrapper
+moviepy>=1.0.0                   # Video editing
+vidgear>=0.3.0                   # Video processing toolkit
+
+# Performance and Monitoring
+psutil>=5.9.0                    # System monitoring
+gpustat>=1.1.0                   # GPU monitoring
+nvidia-ml-py>=12.535.0           # NVIDIA GPU monitoring
+pympler>=0.9                     # Memory analysis
+
+# Advanced Scientific Computing
+numba>=0.57.0                    # Just-in-time compilation
+cupy>=12.0.0                     # GPU-accelerated NumPy (if CUDA available)
+jax>=0.4.0                       # JAX for numerical computing
+jaxlib>=0.4.0                    # JAX library
+
+# Network Analysis and Graph Processing
+networkx>=3.1.0                  # Graph analysis
+torch-geometric>=2.3.0           # Graph neural networks
+dgl>=1.1.0                       # Deep Graph Library
+
+# Audio Processing (for multimodal learning)
+librosa>=0.10.0                  # Audio analysis
+torchaudio>=2.0.0                # PyTorch audio
+pydub>=0.25.0                    # Audio manipulation
+
+# Natural Language Processing (for video+text fusion)
+spacy>=3.6.0                     # NLP library
+nltk>=3.8.0                      # Natural language toolkit
+gensim>=4.3.0                    # Topic modeling and word embeddings
+
+# Database and Storage
+sqlalchemy>=2.0.0                # Database toolkit
+redis>=4.6.0                     # In-memory database
+pymongo>=4.4.0                   # MongoDB driver
+
+# Web Development (for demo applications)
+fastapi>=0.100.0                 # Modern web framework
+uvicorn>=0.23.0                  # ASGI server
+streamlit>=1.25.0                # Data app framework
+gradio>=3.35.0                   # ML demo interface
+
+# Cloud and Deployment
+boto3>=1.28.0                    # AWS SDK
+google-cloud-storage>=2.10.0     # Google Cloud Storage
+azure-storage-blob>=12.17.0      # Azure Blob Storage
+kubernetes>=27.2.0               # Kubernetes client
+
+# Advanced Statistics and Math
+statsmodels>=0.14.0              # Statistical modeling
+pymc>=5.6.0                      # Probabilistic programming
+arviz>=0.15.0                    # Bayesian analysis
+sympy>=1.12.0                    # Symbolic mathematics
+
+# Time Series Analysis
+tslearn>=0.6.0                   # Time series ML
+pyflux>=0.4.0                    # Time series modeling
+sktime>=0.21.0                   # Time series toolkit
+
+# Optimization and Automatic Differentiation
+jaxopt>=0.8.0                    # JAX optimization
+autograd>=1.5.0                  # Automatic differentiation
+cvxpy>=1.3.0                     # Convex optimization
+
+# Research and Academic Tools
+bibtexparser>=1.4.0              # Bibliography parsing
+scholarly>=1.7.0                 # Google Scholar scraping
+arxiv>=1.4.0                     # arXiv API client

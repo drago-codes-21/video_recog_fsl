@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  video-fsl:
+    build: .
+    volumes:
+      - ./data:/workspace/video_action_fsl/data
+      - ./experiments:/workspace/video_action_fsl/experiments
+      - ./src:/workspace/video_action_fsl/src
+    ports:
+      - "8888:8888"  # Jupyter
+      - "6006:6006"  # TensorBoard
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+
+  tensorboard:
+    image: tensorflow/tensorflow:latest
+    ports:
+      - "6007:6006"
+    volumes:
+      - ./experiments/logs/tensorboard:/logs
+    command: tensorboard --logdir=/logs --host=0.0.0.0

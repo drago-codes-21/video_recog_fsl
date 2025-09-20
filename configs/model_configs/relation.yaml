@@ -1,0 +1,11 @@
+# Relation Networks Configuration
+model:
+  backbone:
+    type: "enhanced_3d_resnet"
+    cnn_model: "r3d_18"
+    feature_dim: 512
+    use_temporal_attention: true
+  few_shot:
+    type: "relation"
+    relation_dim: 8
+    hidden_layers: [512, 256]
